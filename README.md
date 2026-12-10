@@ -1,6 +1,6 @@
 # Airbnb: Berlino vs Monaco di Baviera – pipeline Medallion su Databricks
 
-Esame di Big Data – ITS Academy Steve Jobs, corso "A.I. & Data Analysis" (novembre 2026). Lavoro di gruppo.
+Esame di Big Data – ITS Academy Steve Jobs, corso "A.I. & Data Analysis" (novembre 2026). Lavoro di gruppo: Francesco Infarinato, Mirko Parisi, Domenico Milone.
 
 Confronto dell'offerta Airbnb tra Berlino (12.376 annunci, 708.768 recensioni) e Monaco di Baviera (7.493 annunci, 248.788 recensioni), con una pipeline **bronze → silver → gold** su Databricks e una dashboard di 10 grafici.
 
