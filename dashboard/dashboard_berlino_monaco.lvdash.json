@@ -1,0 +1,1517 @@
+{
+  "datasets": [
+    {
+      "name": "557b7aba",
+      "displayName": "City Offers Summary Dataset",
+      "queryLines": [
+        "SELECT * FROM esame_bigdata.gold.offerta_riepilogo_citta"
+      ],
+      "catalog": "esame_bigdata",
+      "schema": "gold"
+    },
+    {
+      "name": "c9ebdcb7",
+      "displayName": "Offer Composition Data Insights",
+      "queryLines": [
+        "SELECT * FROM esame_bigdata.gold.offerta_composizione"
+      ]
+    },
+    {
+      "name": "e56762ec",
+      "displayName": "Host Distribution Overview Dataset",
+      "queryLines": [
+        "SELECT * FROM esame_bigdata.gold.host_distribuzione"
+      ]
+    },
+    {
+      "name": "a007ec2a",
+      "displayName": "Quality Distribution Insights 2023-10-03 10:00:00",
+      "queryLines": [
+        "SELECT * FROM esame_bigdata.gold.qualita_distribuzione_rating"
+      ]
+    },
+    {
+      "name": "1d837aff",
+      "displayName": "Price Quality Insights Dataset",
+      "queryLines": [
+        "SELECT * FROM esame_bigdata.gold.qualita_prezzo_rating"
+      ]
+    },
+    {
+      "name": "3c608be6",
+      "displayName": "Monthly Review Activities Dataset",
+      "queryLines": [
+        "SELECT * FROM esame_bigdata.gold.attivita_recensioni_mensili"
+      ]
+    },
+    {
+      "name": "24adc75b",
+      "displayName": "Activity Overview Dataset",
+      "queryLines": [
+        "SELECT * FROM esame_bigdata.gold.attivita_annunci"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "f95efd24",
+      "displayName": "Berlino vs Monaco",
+      "layout": [
+        {
+          "widget": {
+            "name": "offerta-riepilogo-citta",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "557b7aba",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "sum(n_annunci)",
+                      "expression": "SUM(`n_annunci`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Numero di annunci per città</span>",
+                  "fields": []
+                },
+                "description": {
+                  "value": "<span style=\"font-family: Times New Roman;\">Annunci presenti nella rilevazione Inside Airbnb - Berlino 19/09/2026, Monaco di Baviera 23/09/2026</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "stack"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "citta_nome",
+                  "axis": {
+                    "title": "Città",
+                    "hideLabels": false
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(n_annunci)",
+                  "axis": {
+                    "title": "Numero di annunci"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "citta_nome",
+                  "legend": {
+                    "title": "Città"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Berlino",
+                        "color": "#1B64F5"
+                      },
+                      {
+                        "value": "Monaco di Baviera",
+                        "color": "#D7342B"
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true,
+                  "text": {
+                    "fieldName": "sum(n_annunci)"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 4,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "tipologia-di-alloggio",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c9ebdcb7",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "sum(quota_annunci_pct)",
+                      "expression": "SUM(`quota_annunci_pct`)"
+                    },
+                    {
+                      "name": "modalita",
+                      "expression": "`modalita`"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`dimensione` IN ('tipologia')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Tipologia di alloggio</span>",
+                  "fields": []
+                },
+                "description": {
+                  "value": "<span style=\"font-family: Times New Roman;\">Quota di annunci per tipologia sul totale della città (%). Le quote rendono confrontabili città di dimensioni diverse</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "modalita",
+                  "axis": {
+                    "title": "Tipologia di alloggio"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(quota_annunci_pct)",
+                  "axis": {
+                    "title": "% annunci"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "citta_nome",
+                  "legend": {
+                    "title": "Città"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Monaco di Baviera",
+                        "color": "#D7342B"
+                      },
+                      {
+                        "value": "Berlino",
+                        "color": "#1B64F5"
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true,
+                  "text": {
+                    "fieldName": "sum(quota_annunci_pct)",
+                    "format": {
+                      "type": "number-plain",
+                      "abbreviation": "compact",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      },
+                      "negativeSign": "standard"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 5,
+            "width": 8,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "host-per-numero-di-annunci",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e56762ec",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "sum(n_host)",
+                      "expression": "SUM(`n_host`)"
+                    },
+                    {
+                      "name": "sum(quota_annunci_pct)",
+                      "expression": "SUM(`quota_annunci_pct`)"
+                    },
+                    {
+                      "name": "classe_host",
+                      "expression": "`classe_host`"
+                    },
+                    {
+                      "name": "sum(quota_host_pct)",
+                      "expression": "SUM(`quota_host_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Host per numero di annunci</span>",
+                  "fields": []
+                },
+                "description": {
+                  "value": "<span style=\"font-family: Times New Roman;\">Quota di host della città che gestisce 1, 2, ... annunci nel dataset. Gli host con 10 o più annunci sono raggruppati (fino a 199 a Berlino e 78 a Monaco)</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "classe_host",
+                  "axis": {
+                    "title": "Annunci gestiti dall'host"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5",
+                        "6",
+                        "7",
+                        "8",
+                        "9",
+                        "10 o più"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(quota_host_pct)",
+                  "axis": {
+                    "hideLabels": false,
+                    "hideGrid": false,
+                    "title": "% Host"
+                  },
+                  "scale": {
+                    "type": "quantitative",
+                    "reverse": false
+                  }
+                },
+                "color": {
+                  "fieldName": "citta_nome",
+                  "legend": {
+                    "title": "Città"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Berlino",
+                        "color": "#1B64F5"
+                      },
+                      {
+                        "value": "Monaco di Baviera",
+                        "color": "#D7342B"
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "extra": [
+                  {
+                    "fieldName": "sum(n_host)"
+                  },
+                  {
+                    "fieldName": "sum(quota_annunci_pct)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 25,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "distribuzione-punteggi-medi-rating-4",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a007ec2a",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "sum(n_annunci)",
+                      "expression": "SUM(`n_annunci`)"
+                    },
+                    {
+                      "name": "fascia_rating",
+                      "expression": "`fascia_rating`"
+                    },
+                    {
+                      "name": "sum(quota_pct)",
+                      "expression": "SUM(`quota_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Distribuzione dei punteggi medi (rating ≥ 4)</span>",
+                  "fields": []
+                },
+                "description": {
+                  "value": "<span style=\"font-family: Times New Roman;\">Quota di annunci per fascia di punteggio (ampiezza 0,1; 5,0 = punteggio pieno) sul totale degli annunci con rating </span>≥ 4 della città. Gli annunci con rating ≥ 4 sono il 98,4% (Berlino) e il 97,6% (Monaco) di quelli valutati.",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "linePatterns": [
+                  "solid"
+                ],
+                "lineShape": "linear",
+                "marker": {
+                  "shape": "circle"
+                },
+                "size": 0
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "fascia_rating",
+                  "axis": {
+                    "title": "Punteggio medio (fascia)"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(quota_pct)",
+                  "axis": {
+                    "title": "% Annunci"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "citta_nome",
+                  "legend": {
+                    "title": "Città"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Monaco di Baviera",
+                        "color": "#D7342B"
+                      },
+                      {
+                        "value": "Berlino",
+                        "color": "#1B64F5"
+                      }
+                    ]
+                  }
+                },
+                "extra": [
+                  {
+                    "fieldName": "sum(n_annunci)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 35,
+            "width": 5,
+            "height": 11
+          }
+        },
+        {
+          "widget": {
+            "name": "recensioni-per-mese",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3c608be6",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "monthly(mese)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `mese`)"
+                    },
+                    {
+                      "name": "sum(n_recensioni)",
+                      "expression": "SUM(`n_recensioni`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "<span style=\"font-size: 24px;\">Recensioni per mese</span>",
+                  "fields": []
+                },
+                "description": {
+                  "value": "<span style=\"font-family: Times New Roman;\">Numero di recensioni distinte per mese (una recensione attribuita a più annunci collegati è contata una volta). Indicatore indiretto dell'attività, non dei flussi turistici. Settembre 2026 è parziale (dati fino al 20/09 per Berlino e al 25/09 per Monaco).</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(mese)",
+                  "axis": {
+                    "title": "Mese"
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(n_recensioni)",
+                  "axis": {
+                    "title": "Recensioni"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "citta_nome",
+                  "legend": {
+                    "title": "Città"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Berlino",
+                        "color": "#1B64F5"
+                      },
+                      {
+                        "value": "Monaco di Baviera",
+                        "color": "#D7342B"
+                      }
+                    ]
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 48,
+            "width": 12,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "e7a806e1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "1d837aff",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "rating",
+                      "expression": "`rating`"
+                    },
+                    {
+                      "name": "prezzo_eur_notte",
+                      "expression": "`prezzo_eur_notte`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "facet": {
+                "type": "wrap",
+                "fieldName": "citta_nome",
+                "scale": {
+                  "type": "categorical"
+                }
+              },
+              "frame": {
+                "showDescription": true,
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Punteggio medio e prezzo per notte</span>",
+                  "fields": []
+                },
+                "description": {
+                  "value": "<span style=\"font-family: Times New Roman;\">Un punto per annuncio. Inclusi solo annunci con prezzo valido, non anomalo (≤ 99° percentile della città: 689 € Berlino, 1.206 € Monaco) e con punteggio: 6.821 su 12.376 a Berlino, 3.904 su 7.493 a Monaco. Correlazione punteggio-prezzo ≈ 0,05 in entrambe le città: nessuna relazione. Prezzi di Monaco rilevati durante l'Oktoberfest.</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "shape": "circle",
+                "size": -1
+              },
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "rating",
+                  "axis": {
+                    "title": "Punteggio medio (1–5)"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "prezzo_eur_notte",
+                  "axis": {
+                    "title": "Prezzo (EUR per notte)"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "citta_nome",
+                  "legend": {
+                    "title": "Città"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "color": "#1B64F5",
+                        "value": "Berlino"
+                      },
+                      {
+                        "color": "#D7342B",
+                        "value": "Monaco di Baviera"
+                      }
+                    ]
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 35,
+            "width": 7,
+            "height": 11
+          }
+        },
+        {
+          "widget": {
+            "name": "annunci-per-capacita-ricettiva",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c9ebdcb7",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "sum(n_annunci)",
+                      "expression": "SUM(`n_annunci`)"
+                    },
+                    {
+                      "name": "modalita",
+                      "expression": "`modalita`"
+                    },
+                    {
+                      "name": "sum(quota_annunci_pct)",
+                      "expression": "SUM(`quota_annunci_pct`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`dimensione` IN ('ospiti_max')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Annunci per capacità ricettiva</span>",
+                  "fields": []
+                },
+                "description": {
+                  "value": "<span style=\"font-family: Times New Roman;\">Quota di annunci per numero massimo di ospiti ammessi (accomodates) sul totale della città (%).</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "modalita",
+                  "axis": {
+                    "title": "Ospiti massimi"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5",
+                        "6",
+                        "7",
+                        "8",
+                        "9",
+                        "10",
+                        "11",
+                        "12",
+                        "13",
+                        "14",
+                        "15",
+                        "16"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(quota_annunci_pct)",
+                  "axis": {
+                    "title": "% Annunci"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "citta_nome",
+                  "legend": {
+                    "title": "Città"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "extra": [
+                  {
+                    "fieldName": "sum(n_annunci)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 6,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "recensioni-per-capacita-ricettiva-1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c9ebdcb7",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "sum(n_recensioni)",
+                      "expression": "SUM(`n_recensioni`)"
+                    },
+                    {
+                      "name": "modalita",
+                      "expression": "`modalita`"
+                    },
+                    {
+                      "name": "sum(quota_recensioni_pct)",
+                      "expression": "SUM(`quota_recensioni_pct`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`dimensione` IN ('ospiti_max')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Recensioni per capacità ricettiva</span>",
+                  "fields": []
+                },
+                "description": {
+                  "value": "<span style=\"font-family: Times New Roman;\">Quota delle recensioni della città attribuite agli annunci per numero massimo di ospiti (accomodates), tramite il collegamento recensioni → annunci. Una recensione condivisa da più annunci collegati è contata su ciascuno. </span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "modalita",
+                  "axis": {
+                    "title": "Ospiti massimi"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5",
+                        "6",
+                        "7",
+                        "8",
+                        "9",
+                        "10",
+                        "11",
+                        "12",
+                        "13",
+                        "14",
+                        "15",
+                        "16"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(quota_recensioni_pct)",
+                  "axis": {
+                    "title": "% Recensioni"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "citta_nome",
+                  "legend": {
+                    "title": "Città"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "extra": [
+                  {
+                    "fieldName": "sum(n_recensioni)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 14,
+            "width": 6,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "annunci-per-numero-di-recensioni-1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "24adc75b",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "sum(n_annunci)",
+                      "expression": "SUM(`n_annunci`)"
+                    },
+                    {
+                      "name": "classe_grafico",
+                      "expression": "`classe_grafico`"
+                    },
+                    {
+                      "name": "sum(quota_annunci_pct)",
+                      "expression": "SUM(`quota_annunci_pct`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`dimensione` IN ('classe_recensioni')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Annunci per numero di recensioni</span>",
+                  "fields": []
+                },
+                "description": {
+                  "value": "<span style=\"font-family: Times New Roman;\">Quota di annunci della città per numero di recensioni ricevute, in classi di 10. Gli annunci con più di 100 recensioni sono raggruppati (fino a oltre 3.000).</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "classe_grafico",
+                  "axis": {
+                    "title": "Recensioni ricevute"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "Nessuna recensione",
+                        "1-10",
+                        "11-20",
+                        "21-30",
+                        "31-40",
+                        "41-50",
+                        "51-60",
+                        "61-70",
+                        "71-80",
+                        "81-90",
+                        "91-100",
+                        "oltre 100"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(quota_annunci_pct)",
+                  "axis": {
+                    "title": "% Annunci"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "citta_nome",
+                  "legend": {
+                    "hideTitle": false,
+                    "title": "Città"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "extra": [
+                  {
+                    "fieldName": "sum(n_annunci)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 57,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "anno-prima-recensione",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "24adc75b",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "sum(n_annunci)",
+                      "expression": "SUM(`n_annunci`)"
+                    },
+                    {
+                      "name": "modalita",
+                      "expression": "`modalita`"
+                    },
+                    {
+                      "name": "sum(quota_annunci_pct)",
+                      "expression": "SUM(`quota_annunci_pct`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`dimensione` IN ('anno_prima_recensione')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Anno della prima recensione</span>",
+                  "fields": []
+                },
+                "description": {
+                  "value": "<span style=\"font-family: Times New Roman;\">Quota degli annunci recensiti della città per anno della prima recensione (10.139 a Berlino, 5.898 a Monaco; esclusi gli annunci senza recensioni). Indicatore indiretto dell'avvio dell'attività degli annunci presenti oggi: non misura gli annunci attivi negli anni passati. Il 2026 è parziale (dati fino a settembre).</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "modalita",
+                  "axis": {
+                    "title": "Anno della prima recensione"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(quota_annunci_pct)",
+                  "axis": {
+                    "title": "% Annunci recensiti"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "citta_nome",
+                  "legend": {
+                    "title": "Città"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": false
+                },
+                "extra": [
+                  {
+                    "fieldName": "sum(n_annunci)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 57,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "citta1",
+            "queries": [
+              {
+                "name": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6cec4cb16e8b73e754020b78d5a_citta_nome",
+                "query": {
+                  "datasetName": "557b7aba",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "citta_nome_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6cee7cd1e5c9421958403a258e6_citta_nome",
+                "query": {
+                  "datasetName": "e56762ec",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "citta_nome_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6cee6e91350b73aef1024dba0f6_citta_nome",
+                "query": {
+                  "datasetName": "c9ebdcb7",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "citta_nome_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6cee85d188d98cfc06ae24297b6_citta_nome",
+                "query": {
+                  "datasetName": "a007ec2a",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "citta_nome_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6cee8e71afd92cb9904567b4d98_citta_nome",
+                "query": {
+                  "datasetName": "1d837aff",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "citta_nome_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6cee96f132993a8946caf579033_citta_nome",
+                "query": {
+                  "datasetName": "3c608be6",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "citta_nome_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6ceea251fdea162f842303dcaca_citta_nome",
+                "query": {
+                  "datasetName": "24adc75b",
+                  "fields": [
+                    {
+                      "name": "citta_nome",
+                      "expression": "`citta_nome`"
+                    },
+                    {
+                      "name": "citta_nome_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 24px;\">Città</span>",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "citta_nome",
+                    "queryName": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6cec4cb16e8b73e754020b78d5a_citta_nome"
+                  },
+                  {
+                    "fieldName": "citta_nome",
+                    "queryName": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6cee7cd1e5c9421958403a258e6_citta_nome"
+                  },
+                  {
+                    "fieldName": "citta_nome",
+                    "queryName": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6cee6e91350b73aef1024dba0f6_citta_nome"
+                  },
+                  {
+                    "fieldName": "citta_nome",
+                    "queryName": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6cee85d188d98cfc06ae24297b6_citta_nome"
+                  },
+                  {
+                    "fieldName": "citta_nome",
+                    "queryName": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6cee8e71afd92cb9904567b4d98_citta_nome"
+                  },
+                  {
+                    "fieldName": "citta_nome",
+                    "queryName": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6cee96f132993a8946caf579033_citta_nome"
+                  },
+                  {
+                    "fieldName": "citta_nome",
+                    "queryName": "dashboards/01f1d6ce91ba12078f735bcd61eb2cc3/datasets/01f1d6ceea251fdea162f842303dcaca_citta_nome"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "844dcfa0",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# <span style=\"font-size: 36px;line-height: 1.5;\">Airbnb: Berlino vs Monaco di Baviera</span>\n",
+                "\n",
+                "<span style=\"font-size: 14px;\">Confronto dell'offerta Airbnb tra le due città. Fonte: </span><span style=\"font-size: 14px;\">**Inside Airbnb**</span><span style=\"font-size: 14px;\"> (insideairbnb.com) – rilevazioni del </span><span style=\"font-size: 14px;\">**19/09/2026**</span><span style=\"font-size: 14px;\"> (Berlino) e del </span><span style=\"font-size: 14px;\">**23/09/2026**</span><span style=\"font-size: 14px;\"> (Monaco di Baviera), file dettagliati </span><span style=\"font-size: 14px;\">`listings`</span><span style=\"font-size: 14px;\"> e </span><span style=\"font-size: 14px;\">`reviews`</span><span style=\"font-size: 14px;\">.</span><br><span style=\"font-size: 14px;\">Tutti i grafici leggono solo le tabelle Gold del catalog </span><span style=\"font-size: 14px;\">`esame_bigdata`</span><span style=\"font-size: 14px;\">. Il filtro </span><span style=\"font-size: 14px;\">**Città**</span><span style=\"font-size: 14px;\"> agisce su tutti i grafici. Prezzi in </span><span style=\"font-size: 14px;\">**EUR per notte**</span><span style=\"font-size: 14px;\">; le quote % sono calcolate sul totale di ciascuna città.</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 9,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "2f0a250e",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## <span style=\"font-size: 24px;\">Offerta</span>\n",
+                "\n",
+                "<span style=\"font-size: 14px;\">Quanti annunci ci sono e di che tipo (grafici 1, 2, 7, 8).</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "711e9fa5",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## <span style=\"font-size: 24px;\">Host</span>\n",
+                "\n",
+                "<span style=\"font-size: 14px;\">Quanto è concentrata la gestione degli annunci (grafico 3).</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 23,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "0e3fe856",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## <span style=\"font-size: 24px;\">Qualità e prezzo</span>\n",
+                "\n",
+                "<span style=\"font-size: 14px;\">Come sono valutati gli annunci e se il punteggio dipende dal prezzo (grafici 4, 6).</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 33,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "00d0f1a9",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## <span style=\"font-size: 24px;\">Attività</span>\n",
+                "\n",
+                "<span style=\"font-size: 14px;\">Recensioni nel tempo e anzianità degli annunci (grafici 5, 9, 10).</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 46,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "06c63f93",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## <span style=\"font-size: 24px;\">Osservazioni</span>\n",
+                "\n",
+                "- <span style=\"font-size: 14px;\">**Dimensione:**</span><span style=\"font-size: 14px;\"> Berlino ha circa 1,65 volte gli annunci di Monaco (12.376 contro 7.493), ma la composizione per tipologia è quasi identica (circa 2/3 interi alloggi, 1/3 stanze private).</span>\n",
+                "- <span style=\"font-size: 14px;\">**Host:**</span><span style=\"font-size: 14px;\"> in entrambe le città la maggior parte degli host ha un solo annuncio, ma a Berlino l'offerta è più concentrata: gli host con 10 o più annunci gestiscono il 15,6% degli annunci, contro il 5,9% a Monaco.</span>\n",
+                "- <span style=\"font-size: 14px;\">**Punteggi:**</span><span style=\"font-size: 14px;\"> sono molto alti ovunque (mediana 4,86 Berlino, 4,89 Monaco); Monaco ha più annunci con punteggio pieno (35,9% contro 25,5%).</span>\n",
+                "- <span style=\"font-size: 14px;\">**Prezzo e punteggio:**</span><span style=\"font-size: 14px;\"> nessuna relazione (correlazione circa 0,05 in entrambe le città): gli alloggi più cari non sono valutati meglio.</span>\n",
+                "- <span style=\"font-size: 14px;\">**Stagionalità:**</span><span style=\"font-size: 14px;\"> Berlino ha il picco di recensioni in estate, Monaco a settembre-ottobre (Oktoberfest). In entrambe è evidente il crollo del 2020 (COVID) e la ripresa dal 2022.</span>\n",
+                "- <span style=\"font-size: 14px;\">**Anzianità:**</span><span style=\"font-size: 14px;\"> l'offerta di Monaco è più recente: il 72% degli annunci recensiti ha ricevuto la prima recensione dal 2022 in poi, contro il 52% di Berlino; Berlino ha molti più annunci con oltre 100 recensioni (16,6% contro 7,6%).</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 65,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "78b6b576",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## <span style=\"font-size: 24px;\">Limiti</span>\n",
+                "\n",
+                "- <span style=\"font-size: 14px;\">**Recensioni come indicatore indiretto:**</span><span style=\"font-size: 14px;\"> misurano l'attività degli annunci, non i flussi turistici né le prenotazioni.</span>\n",
+                "- <span style=\"font-size: 14px;\">**Recensioni condivise:**</span><span style=\"font-size: 14px;\"> una stessa recensione può essere attribuita a più annunci collegati dello stesso host; è contata su ciascun annuncio (grafici 8, 9, 10) e una sola volta nell'andamento mensile (grafico 5).</span>\n",
+                "- <span style=\"font-size: 14px;\">**Prezzi:**</span><span style=\"font-size: 14px;\"> circa un terzo degli annunci non ha prezzo; lo scatter usa solo prezzi validi e sotto il 99° percentile della città. La rilevazione di Monaco cade durante l'</span><span style=\"font-size: 14px;\">**Oktoberfest**</span><span style=\"font-size: 14px;\">, quindi i suoi prezzi sono gonfiati.</span>\n",
+                "- <span style=\"font-size: 14px;\">**Punteggi:**</span><span style=\"font-size: 14px;\"> il grafico 4 considera solo rating ≥ 4 (circa il 98% degli annunci valutati); punteggi tondi (1, 2, 3, 4, 5) sono spesso annunci con pochissime recensioni.</span>\n",
+                "- <span style=\"font-size: 14px;\">**Periodi parziali:**</span><span style=\"font-size: 14px;\"> settembre 2026 (grafico 5) e l'anno 2026 (grafico 10) sono incompleti.</span>\n",
+                "- <span style=\"font-size: 14px;\">**Anno della prima recensione:**</span><span style=\"font-size: 14px;\"> riguarda solo gli annunci presenti oggi; non misura quanti annunci erano attivi negli anni passati.</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 65,
+            "width": 6,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED",
+      "visualizationColorMappings": [
+        {
+          "value": "Berlino",
+          "color": "#1B64F5"
+        },
+        {
+          "value": "Monaco di Baviera",
+          "color": "#D7342B"
+        }
+      ]
+    },
+    "applyModeEnabled": false
+  }
+}
